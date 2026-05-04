@@ -1,0 +1,35 @@
+/* 知叙 - 聊天页 */
+.container { display: flex; flex-direction: column; height: 100vh; background: #f5f6fa; }
+
+.status-bar { background: linear-gradient(135deg, #667eea, #764ba2); padding: 8px 16px; text-align: center; }
+.streak-text { color: #fff; font-size: 13px; font-weight: 500; }
+
+.welcome-card { display: flex; flex-direction: column; align-items: center; padding: 60px 40px; }
+.welcome-icon { font-size: 64px; margin-bottom: 16px; }
+.welcome-title { font-size: 20px; font-weight: 600; color: #333; margin-bottom: 8px; }
+.welcome-desc { font-size: 14px; color: #999; text-align: center; line-height: 1.6; }
+
+.message-scroll { flex: 1; padding: 16px; overflow-y: scroll; }
+.msg-row { display: flex; margin-bottom: 16px; align-items: flex-start; }
+.user-row { justify-content: flex-end; }
+.ai-row { justify-content: flex-start; }
+
+.ai-avatar { width: 36px; height: 36px; border-radius: 50%; background: #eef1ff; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-right: 8px; flex-shrink: 0; }
+
+.msg-bubble { max-width: 75%; padding: 12px 16px; font-size: 15px; line-height: 1.6; word-break: break-word; }
+.user-bubble { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border-radius: 18px 18px 4px 18px; }
+.ai-bubble { background: #fff; color: #333; border-radius: 18px 18px 18px 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+
+.typing-indicator { display: flex; align-items: center; gap: 4px; padding: 16px 20px; }
+.dot { font-size: 24px; line-height: 1; animation: blink 1.4s infinite; color: #999; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: 0; } 40% { opacity: 1; } }
+
+.input-bar { display: flex; align-items: center; padding: 8px 12px; background: #fff; border-top: 1px solid #eee; gap: 8px; }
+.input-wrap { flex: 1; display: flex; align-items: center; background: #f5f6fa; border-radius: 22px; padding: 0 4px 0 16px; }
+.text-input { flex: 1; height: 40px; font-size: 15px; }
+.voice-btn { width: 36px; height: 36px; border: none; background: transparent; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+.voice-btn.recording { background: #ffe0e0; border-radius: 50%; }
+.send-btn { height: 40px; padding: 0 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border: none; border-radius: 20px; font-size: 14px; font-weight: 500; line-height: 40px; }
+.send-btn.disabled { opacity: 0.4; }

@@ -1,0 +1,63 @@
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="profile-header">
+    <view class="avatar">{{nickname.charAt(0) || '?'}}</view>
+    <view class="profile-info">
+      <text class="nickname" bindtap="editNickname">{{nickname || '点击设置昵称'}}</text>
+      <text class="openid-hint">ID: {{shortOpenid}}</text>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-row">
+    <view class="stat-card">
+      <text class="stat-value">{{stats.streak_days || 0}}</text>
+      <text class="stat-label">连续记录(天)</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.total_records || 0}}</text>
+      <text class="stat-label">总记录数</text>
+    </view>
+  </view>
+
+  <!-- 分类分布 -->
+  <view class="section-card">
+    <text class="section-title">📊 分类统计</text>
+    <view class="category-list">
+      <view class="category-item" wx:for="{{categoryList}}" wx:key="name">
+        <view class="cat-left">
+          <text class="cat-icon">{{item.icon}}</text>
+          <text class="cat-name">{{item.name}}</text>
+        </view>
+        <view class="cat-right">
+          <view class="cat-bar-wrap">
+            <view class="cat-bar" style="width: {{item.percent}}%"></view>
+          </view>
+          <text class="cat-count">{{item.count}}条</text>
+        </view>
+      </view>
+      <view class="category-item" wx:if="{{categoryList.length === 0}}">
+        <text class="cat-empty">暂无数据，开始记录吧</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置 -->
+  <view class="section-card">
+    <text class="section-title">⚙️ 设置</text>
+    <view class="setting-item" bindtap="editNickname">
+      <text>修改昵称</text>
+      <text class="setting-arrow">›</text>
+    </view>
+    <view class="setting-item" bindtap="clearData">
+      <text style="color:#e74c3c;">清除所有数据</text>
+      <text class="setting-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 版本 -->
+  <view class="footer">
+    <text class="footer-text">Carrey小工具 v1.0</text>
+    <text class="footer-text">知叙 · AI日记</text>
+  </view>
+</view>

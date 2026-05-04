@@ -1,0 +1,48 @@
+<view class="container">
+  <!-- 顶部状态 -->
+  <view class="status-bar" wx:if="{{streakDays > 0}}">
+    <text class="streak-text">🔥 已连续记录 {{streakDays}} 天</text>
+  </view>
+
+  <!-- 首次引导 -->
+  <view class="welcome-card" wx:if="{{messages.length === 0 && !loading}}">
+    <view class="welcome-icon">📝</view>
+    <text class="welcome-title">知叙 — 你的AI日记</text>
+    <text class="welcome-desc">像朋友一样聊聊今天的事，我会帮你自动整理记录</text>
+  </view>
+
+  <!-- 对话列表 -->
+  <scroll-view class="message-scroll" scroll-y="true" scroll-into-view="{{scrollToId}}" scroll-with-animation="true">
+    <view wx:for="{{messages}}" wx:key="id" id="msg-{{index}}">
+      <!-- 用户消息 -->
+      <view class="msg-row user-row" wx:if="{{item.role === 'user'}}">
+        <view class="msg-bubble user-bubble">{{item.content}}</view>
+      </view>
+      <!-- AI 消息 -->
+      <view class="msg-row ai-row" wx:else>
+        <view class="ai-avatar">🤖</view>
+        <view class="msg-bubble ai-bubble">{{item.content}}</view>
+      </view>
+    </view>
+
+    <!-- AI 思考中 -->
+    <view class="msg-row ai-row" wx:if="{{loading}}">
+      <view class="ai-avatar">🤖</view>
+      <view class="msg-bubble ai-bubble typing-indicator">
+        <text class="dot">.</text><text class="dot">.</text><text class="dot">.</text>
+      </view>
+    </view>
+
+    <view id="scroll-bottom"></view>
+  </scroll-view>
+
+  <!-- 输入区 -->
+  <view class="input-bar">
+    <view class="input-wrap">
+      <input class="text-input" placeholder="聊聊今天的事..." value="{{inputText}}" bindinput="onInput" bindconfirm="doSend" confirm-type="send" />
+      <button class="voice-btn" bindtap="toggleVoice" wx:if="{{!isRecording}}">🎤</button>
+      <button class="voice-btn recording" wx:else bindtap="stopVoice">🔴</button>
+    </view>
+    <button class="send-btn {{inputText.trim() ? '' : 'disabled'}}" bindtap="doSend" disabled="{{!inputText.trim() || loading}}">发送</button>
+  </view>
+</view>

@@ -1,0 +1,59 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-box" wx:if="{{loading && groups.length === 0}}">
+    <view class="loader"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-box" wx:elif="{{groups.length === 0 && !loading}}">
+    <text class="empty-icon">📖</text>
+    <text class="empty-title">暂无记录</text>
+    <text class="empty-desc">在「知叙」中开始你的第一条记录吧</text>
+  </view>
+
+  <!-- 时间线列表 -->
+  <view class="timeline" wx:else>
+    <block wx:for="{{groups}}" wx:key="date">
+      <view class="date-header">{{item.date}}</view>
+      <view class="conv-card" wx:for="{{item.conversations}}" wx:key="id" bindtap="showDetail" data-id="{{item2.id}}">
+        <view class="card-left">
+          <text class="category-icon">{{item2.icon}}</text>
+        </view>
+        <view class="card-body">
+          <view class="card-top">
+            <text class="card-title">{{item2.title}}</text>
+            <text class="card-time">{{item2.time}}</text>
+          </view>
+          <text class="card-summary">{{item2.summary}}</text>
+          <view class="card-category {{item2.category}}">{{item2.categoryName}}</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <text class="load-more-text">上拉加载更多</text>
+    </view>
+    <view class="load-more" wx:elif="{{groups.length > 0}}">
+      <text class="load-more-text done">— 已加载全部 —</text>
+    </view>
+  </view>
+
+  <!-- 对话详情弹窗 -->
+  <view class="modal-overlay" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">{{modalData.title}}</text>
+        <text class="modal-cat-badge {{modalData.category}}">{{modalData.categoryName}}</text>
+      </view>
+      <scroll-view class="modal-messages" scroll-y="true">
+        <view class="modal-msg" wx:for="{{modalData.messages}}" wx:key="msgId">
+          <view class="modal-msg-label {{item.role}}">{{item.role === 'user' ? '我' : '知叙'}}</view>
+          <view class="modal-msg-content">{{item.content}}</view>
+        </view>
+      </scroll-view>
+      <view class="modal-close" bindtap="closeModal">关闭</view>
+    </view>
+  </view>
+</view>
